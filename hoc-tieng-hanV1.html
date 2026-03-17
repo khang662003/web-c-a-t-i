@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Từ Vựng Tiếng Hàn - SRS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0f14;
+            --surface: #161921;
+            --surface2: #1e2230;
+            --surface3: #262c3d;
+            --border: #2e3548;
+            --text: #e8eaf0;
+            --text-muted: #6b7490;
+            --text-dim: #9aa0b8;
+            --accent: #6c63ff;
+            --accent2: #ff6584;
+            --green: #22c55e;
+            --yellow: #fbbf24;
+            --red: #ef4444;
+            --blue: #38bdf8;
+            --easy: #22c55e;
+            --good: #6c63ff;
+            --hard: #fbbf24;
+            --again: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 16px 12px 40px;
+        }
+
+        /* Background decoration */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px; left: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(108,99,255,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -150px; right: -150px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(255,101,132,0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .app-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .app-title {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #6c63ff, #ff6584);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .app-subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            flex: 1;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-top: 3px;
+        }
+        .stat-card.new .stat-value { color: var(--blue); }
+        .stat-card.review .stat-value { color: var(--yellow); }
+        .stat-card.done .stat-value { color: var(--green); }
+
+        /* Main card */
+        .main-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface2);
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 13px 4px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+        .tab-btn.active-input { color: var(--blue); border-bottom-color: var(--blue); background: var(--surface); }
+        .tab-btn.active-lessons { color: #a78bfa; border-bottom-color: #a78bfa; background: var(--surface); }
+        .tab-btn.active-srs { color: var(--yellow); border-bottom-color: var(--yellow); background: var(--surface); }
+        .tab-btn.active-test { color: var(--accent2); border-bottom-color: var(--accent2); background: var(--surface); }
+
+        /* Tab content */
+        .tab-content { display: none; padding: 20px; }
+        .tab-content.active { display: block; }
+
+        /* Section title */
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+            color: var(--text);
+        }
+
+        /* Form elements */
+        label.field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+        input[type="text"], select {
+            width: 100%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            padding: 10px 14px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+        }
+        select option { background: var(--surface2); }
+
+        .field-group { margin-bottom: 12px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: #5b52ee; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(108,99,255,0.4); }
+        .btn-full { width: 100%; }
+        .btn-sm { padding: 6px 12px; font-size: 11px; border-radius: 7px; }
+        .btn-ghost { background: var(--surface3); color: var(--text-dim); }
+        .btn-ghost:hover { background: var(--border); color: var(--text); }
+        .btn-danger { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+        .btn-danger:hover { background: rgba(239,68,68,0.25); }
+
+        /* Lesson select row */
+        .lesson-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .lesson-row select { flex: 1; }
+
+        /* Add lesson box */
+        .add-lesson-box {
+            display: none;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 12px;
+            gap: 8px;
+            flex-direction: row;
+        }
+        .add-lesson-box.show { display: flex; }
+        .add-lesson-box input { flex: 1; }
+
+        /* Word list */
+        .word-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+        .word-list {
+            max-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .word-list::-webkit-scrollbar { width: 4px; }
+        .word-list::-webkit-scrollbar-track { background: transparent; }
+        .word-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+        .word-item {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .word-kor-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 80px;
+        }
+        .word-kor { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; color: var(--blue); font-size: 13px; }
+        .word-vie { flex: 1; font-size: 12px; color: var(--text-dim); }
+        .word-srs { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+        .srs-new { background: rgba(56,189,248,0.15); color: var(--blue); }
+        .srs-learning { background: rgba(251,191,36,0.15); color: var(--yellow); }
+        .srs-review { background: rgba(108,99,255,0.15); color: var(--accent); }
+        .srs-mature { background: rgba(34,197,94,0.15); color: var(--green); }
+
+        /* Lesson cards */
+        .lesson-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .lesson-card-info { flex: 1; }
+        .lesson-card-name { font-weight: 700; font-size: 15px; }
+        .lesson-card-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+        .lesson-mini-bar { display: flex; gap: 6px; margin-top: 6px; }
+        .mini-pill { font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
+        .pill-new { background: rgba(56,189,248,0.15); color: var(--blue); }
+        .pill-due { background: rgba(251,191,36,0.15); color: var(--yellow); }
+        .pill-done { background: rgba(34,197,94,0.15); color: var(--green); }
+
+        /* SRS Review area */
+        .srs-queue-info {
+            background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(255,101,132,0.05));
+            border: 1px solid rgba(108,99,255,0.2);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .srs-queue-count { font-size: 36px; font-weight: 900; color: var(--yellow); line-height: 1; }
+        .srs-queue-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+        /* Flashcard */
+        .flashcard-wrap {
+            perspective: 1000px;
+            margin-bottom: 16px;
+        }
+        .flashcard {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            position: relative;
+            overflow: hidden;
+        }
+        .flashcard::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(108,99,255,0.04), transparent 60%);
+            pointer-events: none;
+        }
+        .flashcard:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+        .flashcard:active { transform: scale(0.99); }
+        .fc-lang-badge {
+            position: absolute;
+            top: 12px; left: 12px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            background: var(--surface3);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .fc-word {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--text);
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .fc-word.korean { font-size: 40px; }
+        .fc-word-text { display: flex; align-items: center; }
+        .fc-btn-audio-large {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(56,189,248,0.25), rgba(56,189,248,0.15));
+            color: var(--blue);
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.2s;
+            padding: 0;
+            border: 1px solid rgba(56,189,248,0.3);
+        }
+        .fc-btn-audio-large:hover { 
+            background: linear-gradient(135deg, rgba(56,189,248,0.35), rgba(56,189,248,0.25));
+            transform: scale(1.1);
+            box-shadow: 0 4px 16px rgba(56,189,248,0.3);
+        }
+        .fc-btn-audio-large:active { transform: scale(0.95); }
+        .fc-btn-audio-large.playing { 
+            animation: pulse-large 0.6s infinite;
+            box-shadow: 0 0 20px rgba(56,189,248,0.5);
+        }
+
+        @keyframes pulse-large {
+            0%, 100% { 
+                background: linear-gradient(135deg, rgba(56,189,248,0.25), rgba(56,189,248,0.15));
+                box-shadow: 0 4px 16px rgba(56,189,248,0.3);
+            }
+            50% { 
+                background: linear-gradient(135deg, rgba(56,189,248,0.45), rgba(56,189,248,0.35));
+                box-shadow: 0 0 25px rgba(56,189,248,0.6);
+            }
+        }
+        .fc-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+        .fc-answer { display: none; }
+        .fc-answer.show { display: block; }
+        .fc-answer .fc-word { color: var(--accent); font-size: 28px; gap: 0; }
+        .fc-answer .fc-btn-audio-large { display: none; }
+        .fc-divider {
+            width: 40px; height: 2px;
+            background: var(--border);
+            margin: 12px auto;
+        }
+        .fc-context {
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        /* Rating buttons */
+        .rating-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .rating-btn {
+            padding: 10px 4px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .rating-btn .btn-label { display: block; font-size: 13px; margin-bottom: 2px; }
+        .rating-btn .btn-interval { font-size: 9px; opacity: 0.8; font-weight: 500; }
+        .rating-btn:hover { transform: translateY(-2px); }
+        .rb-again { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.25); }
+        .rb-again:hover { background: rgba(239,68,68,0.25); box-shadow: 0 4px 12px rgba(239,68,68,0.2); }
+        .rb-hard { background: rgba(251,191,36,0.12); color: var(--yellow); border: 1px solid rgba(251,191,36,0.2); }
+        .rb-hard:hover { background: rgba(251,191,36,0.22); box-shadow: 0 4px 12px rgba(251,191,36,0.2); }
+        .rb-good { background: rgba(108,99,255,0.15); color: var(--accent); border: 1px solid rgba(108,99,255,0.25); }
+        .rb-good:hover { background: rgba(108,99,255,0.25); box-shadow: 0 4px 12px rgba(108,99,255,0.2); }
+        .rb-easy { background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+        .rb-easy:hover { background: rgba(34,197,94,0.22); box-shadow: 0 4px 12px rgba(34,197,94,0.2); }
+
+        /* Reveal button */
+        .btn-reveal {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 13px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+        }
+        .btn-reveal:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(108,99,255,0.4); }
+
+        /* Test area (classic mode) */
+        .test-mode-toggle {
+            display: flex;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .test-mode-btn {
+            flex: 1;
+            padding: 9px 4px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        .test-mode-btn.active { background: var(--accent2); color: #fff; }
+
+        /* Progress bar */
+        .progress-wrap { margin-bottom: 16px; }
+        .progress-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+        .progress-bar-bg { background: var(--surface2); border-radius: 4px; height: 6px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), #8b5cf6); transition: width 0.5s ease; }
+
+        /* Placeholder */
+        .placeholder {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+        .placeholder-icon { font-size: 40px; margin-bottom: 12px; }
+        .placeholder p { font-size: 13px; line-height: 1.6; }
+
+        /* Result message */
+        .result-msg {
+            min-height: 24px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        /* Complete screen */
+        .complete-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .complete-icon { font-size: 52px; margin-bottom: 12px; }
+        .complete-title { font-size: 22px; font-weight: 800; color: var(--green); margin-bottom: 4px; }
+        .complete-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
+
+        /* SRS info tooltip area */
+        .srs-info-bar {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .srs-info-pill {
+            font-size: 10px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* Streak */
+        .streak-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(251,191,36,0.1);
+            border: 1px solid rgba(251,191,36,0.2);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--yellow);
+            margin-top: 4px;
+        }
+
+        /* Empty state */
+        .empty-state { color: var(--text-muted); font-size: 12px; font-style: italic; text-align: center; padding: 16px; }
+
+        /* Divider */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 14px 0;
+        }
+
+        /* SRS Explanation card */
+        .info-card {
+            background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(255,101,132,0.04));
+            border: 1px solid rgba(108,99,255,0.15);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 11px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+        .info-card strong { color: var(--accent); }
+
+        /* Voice settings */
+        .voice-settings {
+            background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(255,101,132,0.04));
+            border: 1px solid rgba(108,99,255,0.15);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+        .voice-settings label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+        .voice-settings label:last-child { margin-bottom: 0; }
+        .voice-settings input[type="radio"] {
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+        .voice-settings .btn-test {
+            width: 100%;
+            background: rgba(56,189,248,0.15);
+            color: var(--blue);
+            border: 1px solid rgba(56,189,248,0.2);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+        .voice-settings .btn-test:hover {
+            background: rgba(56,189,248,0.25);
+            border-color: rgba(56,189,248,0.3);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .pop { animation: pop 0.3s ease; }
+
+        /* Audio button */
+        .btn-audio {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(56,189,248,0.15);
+            color: var(--blue);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+            padding: 0;
+        }
+        .btn-audio:hover { background: rgba(56,189,248,0.25); transform: scale(1.1); }
+        .btn-audio:active { transform: scale(0.95); }
+        .btn-audio.playing { animation: pulse 0.6s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { background: rgba(56,189,248,0.15); }
+            50% { background: rgba(56,189,248,0.35); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <!-- Header -->
+    <div class="app-header">
+        <div class="app-title">한국어 단어장</div>
+        <div class="app-subtitle">Spaced Repetition System</div>
+        <div class="streak-badge">🔥 <span id="streak-count">0</span> ngày liên tiếp</div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+        <div class="stat-card new">
+            <div class="stat-value" id="stat-new">0</div>
+            <div class="stat-label">Từ mới</div>
+        </div>
+        <div class="stat-card review">
+            <div class="stat-value" id="stat-due">0</div>
+            <div class="stat-label">Cần ôn</div>
+        </div>
+        <div class="stat-card done">
+            <div class="stat-value" id="stat-done">0</div>
+            <div class="stat-label">Hôm nay</div>
+        </div>
+    </div>
+
+    <div class="main-card">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active-input" id="tb-input" onclick="switchTab('input')">📝 Thêm từ</button>
+            <button class="tab-btn" id="tb-lessons" onclick="switchTab('lessons')">📚 Bài học</button>
+            <button class="tab-btn" id="tb-srs" onclick="switchTab('srs')">🧠 Ôn SRS</button>
+            <button class="tab-btn" id="tb-test" onclick="switchTab('test')">✏️ Kiểm tra</button>
+        </div>
+
+        <!-- TAB 1: INPUT -->
+        <div class="tab-content active" id="tab-input">
+            <div class="section-title">Thêm từ vựng mới</div>
+
+            <div class="lesson-row">
+                <select id="lesson-select">
+                    <option value="">-- Chọn bài --</option>
+                </select>
+                <button class="btn btn-ghost btn-sm" onclick="showAddLesson()">+ Bài mới</button>
+            </div>
+
+            <div class="add-lesson-box" id="add-lesson-box">
+                <input type="text" id="new-lesson-name" placeholder="Tên bài (VD: Bài 1)">
+                <button class="btn btn-primary btn-sm" onclick="addLesson()">Tạo</button>
+                <button class="btn btn-ghost btn-sm" onclick="hideAddLesson()">✕</button>
+            </div>
+
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;">
+                <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.8px">📤 Nhập từ vựng từ file</div>
+                <input type="file" id="file-input" accept=".txt" style="display:none">
+                <button class="btn btn-primary btn-full" onclick="document.getElementById('file-input').click()" style="margin-bottom:8px">📁 Chọn file .txt</button>
+                <div style="font-size:11px;color:var(--text-muted);line-height:1.5;">
+                    <strong>Format:</strong><br>
+                    한국어<br>
+                    tiếng Việt<br>
+                    (mỗi từ cách nhau bởi 1 dòng trống)
+                </div>
+            </div>
+
+            <div class="voice-settings">
+                <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:10px">🔊 Chọn giọng phát âm</div>
+                <label>
+                    <input type="radio" name="voice-select" value="default" checked onchange="changeVoice('default')">
+                    <span>Google (mặc định)</span>
+                </label>
+                <label>
+                    <input type="radio" name="voice-select" value="native" onchange="changeVoice('native')">
+                    <span>Người phát biểu bản địa</span>
+                </label>
+                <label>
+                    <input type="radio" name="voice-select" value="slow" onchange="changeVoice('slow')">
+                    <span>Chậm (dễ nghe hơn)</span>
+                </label>
+                <button class="btn-test" onclick="testVoice()">🎵 Thử nghe</button>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label">Từ tiếng Hàn</label>
+                <input type="text" id="korea-input" placeholder="한국어">
+            </div>
+            <div class="field-group">
+                <label class="field-label">Nghĩa tiếng Việt</label>
+                <input type="text" id="vie-input" placeholder="Tiếng Việt">
+            </div>
+            <button class="btn btn-primary btn-full" onclick="addWord()">💾 Lưu từ vựng</button>
+
+            <hr class="divider">
+
+            <div class="word-list-header">
+                <span style="font-size:12px;font-weight:600;color:var(--text-muted)">Danh sách từ (<span id="word-count">0</span>)</span>
+                <button class="btn btn-danger btn-sm" id="btn-clear-all" style="display:none" onclick="clearAllWords()">🗑 Xóa tất cả</button>
+            </div>
+            <div class="word-list" id="word-list">
+                <div class="empty-state">Chọn bài để xem từ vựng...</div>
+            </div>
+        </div>
+
+        <!-- TAB 2: LESSONS -->
+        <div class="tab-content" id="tab-lessons">
+            <div class="section-title">📚 Chọn bài ôn tập</div>
+            <div id="lesson-list">
+                <div class="empty-state">Chưa có bài nào. Tạo bài ở tab "Thêm từ"!</div>
+            </div>
+        </div>
+
+        <!-- TAB 3: SRS -->
+        <div class="tab-content" id="tab-srs">
+            <div id="srs-selector">
+                <div class="info-card">
+                    <strong>🧠 Spaced Repetition</strong> — Hệ thống tự động tính toán <strong>thời điểm tối ưu</strong> để ôn từng từ dựa trên mức độ ghi nhớ của bạn. Tự đánh giá độ khó sau mỗi từ!
+                </div>
+                <div class="srs-queue-info">
+                    <div class="srs-queue-count" id="srs-due-count">0</div>
+                    <div class="srs-queue-label">từ cần ôn tập hôm nay</div>
+                </div>
+                <div id="srs-lesson-picker">
+                    <div class="empty-state">Chưa có từ nào cần ôn. Thêm từ mới hoặc chọn bài để bắt đầu!</div>
+                </div>
+            </div>
+
+            <div id="srs-review-area" style="display:none">
+                <div class="progress-wrap">
+                    <div class="progress-top">
+                        <span id="srs-progress-label" style="color:var(--yellow);font-weight:700"></span>
+                        <span id="srs-progress-text"></span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="srs-progress-bar" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div class="srs-info-bar">
+                    <span class="srs-info-pill" style="background:rgba(56,189,248,0.1);color:var(--blue)">🆕 <span id="q-new">0</span> mới</span>
+                    <span class="srs-info-pill" style="background:rgba(251,191,36,0.1);color:var(--yellow)">🔁 <span id="q-review">0</span> ôn lại</span>
+                    <span class="srs-info-pill" style="background:rgba(34,197,94,0.1);color:var(--green)">✅ <span id="q-done">0</span> xong</span>
+                </div>
+
+                <div class="flashcard-wrap">
+                    <div class="flashcard" id="srs-card" onclick="revealAnswer()">
+                        <div class="fc-lang-badge" id="fc-lang-badge">KO</div>
+                        <div id="fc-question" class="fc-word korean">
+                            <div class="fc-word-text" id="fc-question-text"></div>
+                            <button class="fc-btn-audio-large" id="fc-btn-audio" onclick="speakFromFlashcard(event)" title="Phát âm">🔊</button>
+                        </div>
+                        <div class="fc-hint" id="fc-hint">👆 Nhấn để xem đáp án</div>
+                        <div class="fc-answer" id="fc-answer">
+                            <div class="fc-divider"></div>
+                            <div class="fc-word" id="fc-answer-text"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-reveal" id="btn-reveal" onclick="revealAnswer()">👁 Hiện đáp án</button>
+
+                <div id="rating-area" style="display:none">
+                    <div class="rating-buttons">
+                        <button class="rating-btn rb-again" onclick="rateSRS(1)">
+                            <span class="btn-label">😵 Quên</span>
+                            <span class="btn-interval" id="int-again">&lt;1p</span>
+                        </button>
+                        <button class="rating-btn rb-hard" onclick="rateSRS(2)">
+                            <span class="btn-label">😓 Khó</span>
+                            <span class="btn-interval" id="int-hard">1p</span>
+                        </button>
+                        <button class="rating-btn rb-good" onclick="rateSRS(3)">
+                            <span class="btn-label">🙂 Ổn</span>
+                            <span class="btn-interval" id="int-good">10p</span>
+                        </button>
+                        <button class="rating-btn rb-easy" onclick="rateSRS(4)">
+                            <span class="btn-label">😎 Dễ</span>
+                            <span class="btn-interval" id="int-easy">1 ngày</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="srs-complete" style="display:none" class="complete-screen">
+                <div class="complete-icon">🎊</div>
+                <div class="complete-title">Xuất sắc!</div>
+                <div class="complete-sub" id="srs-complete-text"></div>
+                <button class="btn btn-primary btn-full" onclick="showSRSSelector()" style="margin-bottom:8px">← Quay lại</button>
+            </div>
+        </div>
+
+        <!-- TAB 4: TEST (classic) -->
+        <div class="tab-content" id="tab-test">
+            <div id="test-selector" class="placeholder">
+                <div class="placeholder-icon">✏️</div>
+                <p>Chọn bài ở tab <strong style="color:var(--text)">Bài học</strong> rồi nhấn <strong style="color:var(--text)">Kiểm tra</strong> để luyện gõ đáp án!</p>
+            </div>
+
+            <div id="test-area" style="display:none">
+                <div class="progress-wrap">
+                    <div class="progress-top">
+                        <span id="test-lesson-name" style="color:var(--yellow);font-weight:700"></span>
+                        <span id="test-progress-text"></span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="test-progress-bar" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div class="test-mode-toggle">
+                    <button class="test-mode-btn active" id="tm-hv" onclick="setTestMode('hv')">한 → Việt</button>
+                    <button class="test-mode-btn" id="tm-vh" onclick="setTestMode('vh')">Việt → 한</button>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;">
+                    <span style="font-size:12px;color:var(--text-dim)">🔀 Trộn từ</span>
+                    <label style="margin-left:auto;cursor:pointer;display:flex;align-items:center;gap:8px">
+                        <input type="checkbox" id="shuffle-toggle" onchange="restartTest()" style="accent-color:var(--yellow);width:16px;height:16px">
+                        <span style="font-size:12px;color:var(--text-dim)">Bật</span>
+                    </label>
+                </div>
+
+                <div class="flashcard" style="cursor:default;margin-bottom:14px;min-height:120px">
+                    <div class="fc-lang-badge" id="test-lang-badge">KO</div>
+                    <div id="test-question-word" class="fc-word korean" style="font-size:32px;display:flex;align-items:center;justify-content:center;gap:12px">
+                        <span id="test-question-text"></span>
+                        <button class="fc-btn-audio-large" id="test-btn-audio" onclick="speakTestWord(event)" title="Phát âm" style="display:none">🔊</button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <input type="text" id="answer-input" placeholder="Nhập đáp án..." style="text-align:center;font-size:16px">
+                </div>
+                <button class="btn btn-full" onclick="checkAnswer()" style="background:linear-gradient(135deg,var(--accent2),#f97316);color:#fff;border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;font-family:inherit;transition:all 0.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform=''">
+                    Kiểm tra đáp án
+                </button>
+
+                <div class="result-msg" id="result-msg"></div>
+
+                <div style="display:flex;justify-content:space-between;margin-top:4px">
+                    <button class="btn btn-ghost btn-sm" id="btn-next" style="display:none" onclick="nextTestQuestion()">Câu tiếp →</button>
+                    <button class="btn btn-ghost btn-sm" onclick="restartTest()" style="margin-left:auto">🔄 Làm lại</button>
+                </div>
+            </div>
+
+            <div id="test-complete" style="display:none" class="complete-screen">
+                <div class="complete-icon">🏆</div>
+                <div class="complete-title">Hoàn thành!</div>
+                <div class="complete-sub" id="test-complete-text"></div>
+                <button class="btn btn-primary btn-full" onclick="restartTest()" style="margin-bottom:8px">🔄 Ôn lại bài này</button>
+                <button class="btn btn-ghost btn-full" onclick="switchTab('lessons')">📚 Chọn bài khác</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===================== FILE UPLOAD =====================
+function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const content = e.target.result;
+        parseAndImportWords(content);
+    };
+    reader.readAsText(file);
+    
+    // Reset input
+    document.getElementById('file-input').value = '';
+}
+
+function parseAndImportWords(content) {
+    const lines = content.split('\n').map(l => l.trim()).filter(l => l);
+    
+    if (lines.length < 2) {
+        alert('File không hợp lệ. Cần ít nhất 1 cặp từ!');
+        return;
+    }
+    
+    // Group words into pairs
+    const pairs = [];
+    for (let i = 0; i < lines.length; i += 2) {
+        if (i + 1 < lines.length) {
+            pairs.push({
+                eng: lines[i],
+                vie: lines[i + 1]
+            });
+        }
+    }
+    
+    if (pairs.length === 0) {
+        alert('Không tìm thấy từ vựng hợp lệ!');
+        return;
+    }
+    
+    // Create new lesson or select existing
+    const lessonName = prompt(`Nhập tên bài (${pairs.length} từ):\n\nVD: Bài 1, Thời gian, v.v.`, 'Bài nhập từ file');
+    if (!lessonName) return;
+    
+    const id = Date.now().toString();
+    lessons.push({ id, name: lessonName, words: pairs });
+    save();
+    
+    renderLessonSelect();
+    renderLessonList();
+    renderSRSLessonPicker();
+    document.getElementById('lesson-select').value = id;
+    updateWordList();
+    updateStatsBar();
+    
+    alert(`✅ Nhập thành công ${pairs.length} từ vào bài "${lessonName}"`);
+}
+
+// ===================== DATA =====================
+let lessons = JSON.parse(localStorage.getItem('kor_lessons_v2') || '[]');
+let srsCards = JSON.parse(localStorage.getItem('kor_srs_v2') || '{}');
+let dailyStats = JSON.parse(localStorage.getItem('kor_daily') || '{}');
+let streak = parseInt(localStorage.getItem('kor_streak') || '0');
+
+// SRS state
+let srsQueue = [];
+let srsCurrentIdx = 0;
+let srsDoneToday = 0;
+let srsAnswerRevealed = false;
+let srsCurrentLessonId = null;
+
+// Test state
+let testLessonId = null;
+let testWords = [];
+let testCurrentWord = null;
+let testTotal = 0;
+let testMode = 'hv'; // hv or vh
+
+const NOW = () => Date.now();
+const TODAY = () => new Date().toDateString();
+
+function save() {
+    localStorage.setItem('kor_lessons_v2', JSON.stringify(lessons));
+    localStorage.setItem('kor_srs_v2', JSON.stringify(srsCards));
+    localStorage.setItem('kor_daily', JSON.stringify(dailyStats));
+    localStorage.setItem('kor_streak', streak);
+}
+
+function getLessonById(id) {
+    return lessons.find(l => l.id === id);
+}
+
+// ===================== AUDIO PRONUNCIATION =====================
+let voiceMode = 'default'; // default, native, slow
+
+function changeVoice(mode) {
+    voiceMode = mode;
+    localStorage.setItem('kor_voice_mode', mode);
+}
+
+function speakKorean(text) {
+    // Cancel any ongoing speech
+    window.speechSynthesis.cancel();
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'ko-KR';
+    
+    if (voiceMode === 'slow') {
+        utterance.rate = 0.65;
+        utterance.pitch = 1.1;
+        utterance.volume = 0.9;
+    } else if (voiceMode === 'native') {
+        utterance.rate = 0.85;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
+    } else {
+        utterance.rate = 0.8;
+        utterance.pitch = 1.05;
+        utterance.volume = 0.95;
+    }
+    
+    // Try to use native Korean voice if available
+    if (voiceMode === 'native') {
+        const voices = window.speechSynthesis.getVoices();
+        const koreanVoice = voices.find(v => v.lang === 'ko-KR' || v.lang.startsWith('ko'));
+        if (koreanVoice) {
+            utterance.voice = koreanVoice;
+        }
+    }
+    
+    window.speechSynthesis.speak(utterance);
+}
+
+function testVoice() {
+    speakKorean('한국어');
+}
+
+function speakFromFlashcard(event) {
+    event.stopPropagation(); // Prevent triggering flashcard click
+    const text = document.getElementById('fc-question-text').textContent;
+    if (!text) return;
+    
+    const btn = document.getElementById('fc-btn-audio');
+    speakKorean(text);
+    btn.classList.add('playing');
+    
+    // Remove playing class after speech ends
+    setTimeout(() => {
+        btn.classList.remove('playing');
+    }, 1500);
+}
+
+function speakTestWord(event) {
+    event.stopPropagation();
+    const text = document.getElementById('test-question-text').textContent;
+    if (!text) return;
+    
+    const btn = document.getElementById('test-btn-audio');
+    speakKorean(text);
+    btn.classList.add('playing');
+    
+    setTimeout(() => {
+        btn.classList.remove('playing');
+    }, 1500);
+}
+
+function toggleAudioButton(button, isPlaying) {
+    if (isPlaying) {
+        button.classList.add('playing');
+    } else {
+        button.classList.remove('playing');
+    }
+}
+
+// ===================== SRS ALGORITHM (SM-2 simplified) =====================
+function getSRSCard(key) {
+    return srsCards[key] || {
+        interval: 0,     // days
+        easeFactor: 2.5,
+        dueDate: 0,
+        repetitions: 0,
+        status: 'new'    // new, learning, review, mature
+    };
+}
+
+function calcNextInterval(card, rating) {
+    // rating: 1=again, 2=hard, 3=good, 4=easy
+    let { interval, easeFactor, repetitions } = card;
+
+    if (rating === 1) { // Again - reset
+        return { interval: 0, easeFactor: Math.max(1.3, easeFactor - 0.2), repetitions: 0, status: 'learning', dueIn: 1 };
+    }
+
+    const ef = Math.max(1.3, easeFactor + (0.1 - (4 - rating) * (0.08 + (4 - rating) * 0.02)));
+
+    let newInterval;
+    if (repetitions === 0) {
+        newInterval = rating >= 3 ? 1 : 0;
+    } else if (repetitions === 1) {
+        newInterval = rating >= 3 ? 6 : 1;
+    } else {
+        newInterval = Math.round(interval * ef);
+        if (rating === 2) newInterval = Math.max(1, Math.round(interval * 1.2));
+        if (rating === 4) newInterval = Math.round(interval * ef * 1.3);
+    }
+
+    const status = newInterval >= 21 ? 'mature' : newInterval >= 1 ? 'review' : 'learning';
+    return { interval: newInterval, easeFactor: ef, repetitions: repetitions + 1, status, dueIn: newInterval };
+}
+
+function isDue(card) {
+    if (card.status === 'new') return true;
+    return card.dueDate <= NOW();
+}
+
+function getIntervalText(card, rating) {
+    if (rating === 1) return '<1p';
+    const r = calcNextInterval(card, rating);
+    if (r.dueIn === 0) return '10p';
+    if (r.dueIn < 1) return '<1 ngày';
+    if (r.dueIn === 1) return '1 ngày';
+    return r.dueIn + ' ngày';
+}
+
+// ===================== INIT =====================
+window.addEventListener('DOMContentLoaded', () => {
+    updateStreak();
+    renderLessonSelect();
+    renderLessonList();
+    renderSRSLessonPicker();
+    updateStatsBar();
+    updateWordList();
+    
+    // Load voice setting
+    voiceMode = localStorage.getItem('kor_voice_mode') || 'default';
+    document.querySelector(`input[name="voice-select"][value="${voiceMode}"]`).checked = true;
+    
+    // File upload handler
+    document.getElementById('file-input').addEventListener('change', handleFileUpload);
+});
+
+function updateStreak() {
+    const today = TODAY();
+    const lastDay = localStorage.getItem('kor_last_day');
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (lastDay === today) {
+        // same day, streak unchanged
+    } else if (lastDay === yesterday) {
+        // consecutive day
+    } else if (lastDay && lastDay !== yesterday) {
+        streak = 0; save();
+    }
+    document.getElementById('streak-count').textContent = streak;
+}
+
+function updateStatsBar() {
+    let newCount = 0, dueCount = 0, doneCount = 0;
+    const today = TODAY();
+
+    lessons.forEach(lesson => {
+        lesson.words.forEach((w, i) => {
+            const key = lesson.id + ':' + i;
+            const card = getSRSCard(key);
+            if (card.status === 'new') newCount++;
+            else if (isDue(card)) dueCount++;
+        });
+    });
+
+    const todayStats = dailyStats[today] || { done: 0 };
+    doneCount = todayStats.done;
+
+    document.getElementById('stat-new').textContent = newCount;
+    document.getElementById('stat-due').textContent = dueCount;
+    document.getElementById('stat-done').textContent = doneCount;
+    document.getElementById('srs-due-count').textContent = newCount + dueCount;
+}
+
+// ===================== TABS =====================
+function switchTab(tab) {
+    ['input','lessons','srs','test'].forEach(t => {
+        document.getElementById('tab-' + t).classList.remove('active');
+        document.getElementById('tb-' + t).className = 'tab-btn';
+    });
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.getElementById('tb-' + tab).className = 'tab-btn active-' + tab;
+
+    if (tab === 'lessons') renderLessonList();
+    if (tab === 'srs') { renderSRSLessonPicker(); showSRSSelector(); }
+    updateStatsBar();
+}
+
+// ===================== LESSON MANAGEMENT =====================
+function showAddLesson() {
+    document.getElementById('add-lesson-box').classList.add('show');
+    document.getElementById('new-lesson-name').focus();
+}
+function hideAddLesson() {
+    document.getElementById('add-lesson-box').classList.remove('show');
+    document.getElementById('new-lesson-name').value = '';
+}
+function addLesson() {
+    const name = document.getElementById('new-lesson-name').value.trim();
+    if (!name) { alert('Nhập tên bài!'); return; }
+    const id = Date.now().toString();
+    lessons.push({ id, name, words: [] });
+    save();
+    renderLessonSelect();
+    renderLessonList();
+    renderSRSLessonPicker();
+    document.getElementById('lesson-select').value = id;
+    updateWordList();
+    hideAddLesson();
+}
+function deleteLesson(id) {
+    const lesson = getLessonById(id);
+    if (!confirm(`Xóa bài "${lesson.name}" và toàn bộ từ vựng?`)) return;
+    lessons = lessons.filter(l => l.id !== id);
+    save();
+    renderLessonSelect();
+    renderLessonList();
+    renderSRSLessonPicker();
+    updateWordList();
+    updateStatsBar();
+}
+
+function renderLessonSelect() {
+    const sel = document.getElementById('lesson-select');
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">-- Chọn bài --</option>';
+    lessons.forEach(l => {
+        sel.innerHTML += `<option value="${l.id}">${l.name} (${l.words.length} từ)</option>`;
+    });
+    if (cur) sel.value = cur;
+}
+
+function renderLessonList() {
+    const el = document.getElementById('lesson-list');
+    if (lessons.length === 0) {
+        el.innerHTML = '<div class="empty-state">Chưa có bài nào. Tạo bài ở tab "Thêm từ"!</div>';
+        return;
+    }
+    el.innerHTML = '';
+    lessons.forEach(l => {
+        let newC = 0, dueC = 0, doneC = 0;
+        l.words.forEach((w, i) => {
+            const key = l.id + ':' + i;
+            const card = getSRSCard(key);
+            if (card.status === 'new') newC++;
+            else if (isDue(card)) dueC++;
+            else doneC++;
+        });
+        el.innerHTML += `
+        <div class="lesson-card">
+            <div class="lesson-card-info">
+                <div class="lesson-card-name">${l.name}</div>
+                <div class="lesson-card-meta">${l.words.length} từ vựng</div>
+                <div class="lesson-mini-bar">
+                    ${newC > 0 ? `<span class="mini-pill pill-new">🆕 ${newC}</span>` : ''}
+                    ${dueC > 0 ? `<span class="mini-pill pill-due">🔁 ${dueC}</span>` : ''}
+                    ${doneC > 0 ? `<span class="mini-pill pill-done">✅ ${doneC}</span>` : ''}
+                    ${newC + dueC + doneC === 0 ? '<span style="font-size:10px;color:var(--text-muted)">Chưa có từ</span>' : ''}
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+                <button onclick="startSRS('${l.id}')" class="btn btn-primary btn-sm">🧠 SRS</button>
+                <button onclick="startTest('${l.id}')" class="btn btn-sm" style="background:rgba(255,101,132,0.15);color:var(--accent2);border:1px solid rgba(255,101,132,0.2);">✏️ Test</button>
+                <button onclick="deleteLesson('${l.id}')" class="btn btn-danger btn-sm">✕</button>
+            </div>
+        </div>`;
+    });
+}
+
+// ===================== WORD MANAGEMENT =====================
+document.getElementById('lesson-select').addEventListener('change', updateWordList);
+
+function addWord() {
+    const lessonId = document.getElementById('lesson-select').value;
+    if (!lessonId) { alert('Vui lòng chọn bài trước!'); return; }
+    const eng = document.getElementById('korea-input').value.trim();
+    const vie = document.getElementById('vie-input').value.trim();
+    if (!eng || !vie) { alert('Vui lòng điền đầy đủ!'); return; }
+    const lesson = getLessonById(lessonId);
+    lesson.words.push({ eng, vie });
+    save();
+    document.getElementById('korea-input').value = '';
+    document.getElementById('vie-input').value = '';
+    document.getElementById('korea-input').focus();
+    updateWordList();
+    renderLessonSelect();
+    renderSRSLessonPicker();
+    updateStatsBar();
+}
+
+function deleteWord(lessonId, index) {
+    getLessonById(lessonId).words.splice(index, 1);
+    save();
+    updateWordList();
+    renderLessonSelect();
+    renderSRSLessonPicker();
+    updateStatsBar();
+}
+
+function clearAllWords() {
+    const lessonId = document.getElementById('lesson-select').value;
+    if (!lessonId) return;
+    const lesson = getLessonById(lessonId);
+    if (!confirm(`Xóa toàn bộ ${lesson.words.length} từ trong "${lesson.name}"?`)) return;
+    lesson.words = [];
+    save();
+    updateWordList();
+    renderLessonSelect();
+    updateStatsBar();
+}
+
+function updateWordList() {
+    const lessonId = document.getElementById('lesson-select').value;
+    const listEl = document.getElementById('word-list');
+    if (!lessonId) {
+        document.getElementById('word-count').textContent = 0;
+        listEl.innerHTML = '<div class="empty-state">Chọn bài để xem từ vựng...</div>';
+        document.getElementById('btn-clear-all').style.display = 'none';
+        return;
+    }
+    const lesson = getLessonById(lessonId);
+    document.getElementById('word-count').textContent = lesson.words.length;
+    if (lesson.words.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Chưa có từ nào trong bài này...</div>';
+        document.getElementById('btn-clear-all').style.display = 'none';
+        return;
+    }
+    document.getElementById('btn-clear-all').style.display = 'inline-flex';
+    listEl.innerHTML = '';
+    lesson.words.forEach((w, i) => {
+        const key = lessonId + ':' + i;
+        const card = getSRSCard(key);
+        const statusMap = { new: ['srs-new','Mới'], learning: ['srs-learning','Học'], review: ['srs-review','Ôn'], mature: ['srs-mature','Thuộc'] };
+        const [cls, label] = statusMap[card.status] || ['srs-new','Mới'];
+        listEl.innerHTML += `<div class="word-item">
+            <div class="word-kor-container">
+                <span class="word-kor">${w.eng}</span>
+                <button class="btn-audio" onclick="speakKorean('${w.eng.replace(/'/g, "\\'")}'); toggleAudioButton(this, true); setTimeout(() => toggleAudioButton(this, false), 1000);" title="Phát âm">🔊</button>
+            </div>
+            <span class="word-vie">${w.vie}</span>
+            <span class="word-srs ${cls}">${label}</span>
+            <button onclick="deleteWord('${lessonId}',${i})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:12px;padding:2px 4px;border-radius:4px" onmouseover="this.style.background='rgba(239,68,68,0.1)'" onmouseout="this.style.background='none'">✕</button>
+        </div>`;
+    });
+}
+
+// ===================== SRS SYSTEM =====================
+function renderSRSLessonPicker() {
+    const el = document.getElementById('srs-lesson-picker');
+    const allDue = [];
+    lessons.forEach(l => {
+        l.words.forEach((w, i) => {
+            const key = l.id + ':' + i;
+            const card = getSRSCard(key);
+            if (isDue(card)) allDue.push({ lessonId: l.id, idx: i });
+        });
+    });
+
+    if (lessons.length === 0) {
+        el.innerHTML = '<div class="empty-state">Chưa có bài nào. Thêm từ để bắt đầu!</div>';
+        return;
+    }
+
+    let html = '';
+    lessons.forEach(l => {
+        let dueC = 0;
+        l.words.forEach((w, i) => {
+            const card = getSRSCard(l.id + ':' + i);
+            if (isDue(card)) dueC++;
+        });
+        if (dueC > 0) {
+            html += `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
+                <div>
+                    <div style="font-weight:700;font-size:14px">${l.name}</div>
+                    <div style="font-size:11px;color:var(--yellow);margin-top:2px">🔁 ${dueC} từ cần ôn</div>
+                </div>
+                <button onclick="startSRS('${l.id}')" class="btn btn-primary btn-sm">Ôn tập</button>
+            </div>`;
+        }
+    });
+
+    if (!html) {
+        html = `<div style="background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(34,197,94,0.03));border:1px solid rgba(34,197,94,0.15);border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:8px">🎉</div>
+            <div style="font-weight:700;color:var(--green);margin-bottom:4px">Xong hết rồi!</div>
+            <div style="font-size:12px;color:var(--text-muted)">Không còn từ nào cần ôn hôm nay.</div>
+        </div>`;
+    }
+    el.innerHTML = html;
+}
+
+function startSRS(lessonId) {
+    const lesson = getLessonById(lessonId);
+    if (!lesson || lesson.words.length === 0) { alert('Bài chưa có từ vựng!'); return; }
+
+    srsCurrentLessonId = lessonId;
+    srsQueue = [];
+    lesson.words.forEach((w, i) => {
+        const key = lessonId + ':' + i;
+        const card = getSRSCard(key);
+        if (isDue(card)) {
+            srsQueue.push({ wordIdx: i, key, word: w, card });
+        }
+    });
+
+    if (srsQueue.length === 0) { alert('Không còn từ nào cần ôn trong bài này!'); return; }
+
+    // Shuffle
+    srsQueue = srsQueue.sort(() => Math.random() - 0.5);
+    srsCurrentIdx = 0;
+    srsDoneToday = 0;
+
+    switchTab('srs');
+    showSRSReview();
+    loadSRSCard();
+}
+
+function showSRSSelector() {
+    document.getElementById('srs-selector').style.display = 'block';
+    document.getElementById('srs-review-area').style.display = 'none';
+    document.getElementById('srs-complete').style.display = 'none';
+    renderSRSLessonPicker();
+    updateStatsBar();
+}
+
+function showSRSReview() {
+    document.getElementById('srs-selector').style.display = 'none';
+    document.getElementById('srs-review-area').style.display = 'block';
+    document.getElementById('srs-complete').style.display = 'none';
+}
+
+function loadSRSCard() {
+    if (srsCurrentIdx >= srsQueue.length) {
+        showSRSComplete();
+        return;
+    }
+
+    const { word, card, key } = srsQueue[srsCurrentIdx];
+    srsAnswerRevealed = false;
+
+    const total = srsQueue.length;
+    const done = srsDoneToday;
+    document.getElementById('srs-progress-text').textContent = `${done}/${total}`;
+    document.getElementById('srs-progress-bar').style.width = (done / total * 100) + '%';
+    document.getElementById('srs-progress-label').textContent = '📖 ' + getLessonById(srsCurrentLessonId).name;
+
+    const newC = srsQueue.filter(q => getSRSCard(q.key).status === 'new').length;
+    const revC = srsQueue.filter(q => getSRSCard(q.key).status !== 'new').length;
+    document.getElementById('q-new').textContent = newC;
+    document.getElementById('q-review').textContent = revC;
+    document.getElementById('q-done').textContent = srsDoneToday;
+
+    // Show front
+    document.getElementById('fc-question-text').textContent = word.eng;
+    document.getElementById('fc-question').className = 'fc-word korean';
+    document.getElementById('fc-lang-badge').textContent = 'KO';
+    document.getElementById('fc-answer-text').textContent = word.vie;
+    document.getElementById('fc-hint').style.display = 'block';
+
+    // Hide answer
+    document.getElementById('fc-answer').classList.remove('show');
+    document.getElementById('btn-reveal').style.display = 'block';
+    document.getElementById('rating-area').style.display = 'none';
+
+    // Update interval previews
+    document.getElementById('int-again').textContent = getIntervalText(card, 1);
+    document.getElementById('int-hard').textContent = getIntervalText(card, 2);
+    document.getElementById('int-good').textContent = getIntervalText(card, 3);
+    document.getElementById('int-easy').textContent = getIntervalText(card, 4);
+
+    // Animate
+    document.getElementById('srs-card').classList.remove('pop');
+    void document.getElementById('srs-card').offsetWidth;
+    document.getElementById('srs-card').classList.add('pop');
+}
+
+function revealAnswer() {
+    if (srsAnswerRevealed) return;
+    srsAnswerRevealed = true;
+    document.getElementById('fc-answer').classList.add('show');
+    document.getElementById('fc-hint').style.display = 'none';
+    document.getElementById('btn-reveal').style.display = 'none';
+    document.getElementById('rating-area').style.display = 'block';
+}
+
+function rateSRS(rating) {
+    const { key } = srsQueue[srsCurrentIdx];
+    const card = getSRSCard(key);
+    const result = calcNextInterval(card, rating);
+
+    // Update card
+    srsCards[key] = {
+        interval: result.interval,
+        easeFactor: result.easeFactor,
+        repetitions: result.repetitions,
+        status: result.status,
+        dueDate: NOW() + (result.dueIn * 86400000)
+    };
+
+    // If again, push to end of queue
+    if (rating === 1) {
+        const item = srsQueue[srsCurrentIdx];
+        srsQueue.splice(srsCurrentIdx, 1);
+        srsQueue.push(item);
+    } else {
+        srsCurrentIdx++;
+        srsDoneToday++;
+        // Update daily stats
+        const today = TODAY();
+        dailyStats[today] = dailyStats[today] || { done: 0 };
+        dailyStats[today].done++;
+        // Update streak
+        const lastDay = localStorage.getItem('kor_last_day');
+        if (lastDay !== today) {
+            const yesterday = new Date(Date.now() - 86400000).toDateString();
+            if (lastDay === yesterday) streak++;
+            else streak = 1;
+            localStorage.setItem('kor_last_day', today);
+            document.getElementById('streak-count').textContent = streak;
+        }
+    }
+
+    save();
+    updateStatsBar();
+    loadSRSCard();
+}
+
+function showSRSComplete() {
+    document.getElementById('srs-review-area').style.display = 'none';
+    document.getElementById('srs-complete').style.display = 'block';
+    document.getElementById('srs-complete-text').textContent = `Ôn xong ${srsDoneToday} từ! Não bạn đang ghi nhớ chúng dài lâu hơn rồi. 🎉`;
+    save();
+}
+
+// ===================== CLASSIC TEST =====================
+function startTest(lessonId) {
+    testLessonId = lessonId;
+    testMode = 'hv';
+    document.getElementById('tm-hv').classList.add('active');
+    document.getElementById('tm-vh').classList.remove('active');
+    restartTest();
+    switchTab('test');
+}
+
+function setTestMode(mode) {
+    testMode = mode;
+    document.getElementById('tm-hv').classList.toggle('active', mode === 'hv');
+    document.getElementById('tm-vh').classList.toggle('active', mode === 'vh');
+    restartTest();
+}
+
+function restartTest() {
+    if (!testLessonId) return;
+    const lesson = getLessonById(testLessonId);
+    if (!lesson || lesson.words.length === 0) { alert('Bài chưa có từ!'); return; }
+
+    let queue = [...lesson.words];
+    if (document.getElementById('shuffle-toggle').checked) {
+        queue = queue.sort(() => Math.random() - 0.5);
+    }
+    testWords = queue;
+    testTotal = queue.length;
+
+    document.getElementById('test-selector').style.display = 'none';
+    document.getElementById('test-area').style.display = 'block';
+    document.getElementById('test-complete').style.display = 'none';
+    document.getElementById('test-lesson-name').textContent = '📖 ' + lesson.name;
+
+    loadTestQuestion();
+}
+
+function loadTestQuestion() {
+    if (testWords.length === 0) { showTestComplete(); return; }
+    testCurrentWord = testWords[0];
+    const done = testTotal - testWords.length;
+
+    document.getElementById('test-progress-text').textContent = `${done}/${testTotal}`;
+    document.getElementById('test-progress-bar').style.width = (done / testTotal * 100) + '%';
+
+    if (testMode === 'hv') {
+        document.getElementById('test-question-text').textContent = testCurrentWord.eng;
+        document.getElementById('test-lang-badge').textContent = 'KO';
+        document.getElementById('test-btn-audio').style.display = 'inline-flex'; // Show loa for Korean
+        document.getElementById('answer-input').placeholder = 'Nhập tiếng Việt...';
+    } else {
+        document.getElementById('test-question-text').textContent = testCurrentWord.vie;
+        document.getElementById('test-lang-badge').textContent = 'VI';
+        document.getElementById('test-btn-audio').style.display = 'none'; // Hide loa for Vietnamese
+        document.getElementById('answer-input').placeholder = 'Nhập tiếng Hàn...';
+    }
+    document.getElementById('answer-input').value = '';
+    document.getElementById('result-msg').textContent = '';
+    document.getElementById('result-msg').style.color = '';
+    document.getElementById('btn-next').style.display = 'none';
+    document.getElementById('answer-input').focus();
+}
+
+function checkAnswer() {
+    if (!testCurrentWord) return;
+    const user = document.getElementById('answer-input').value.trim().toLowerCase();
+    const correct = (testMode === 'hv' ? testCurrentWord.vie : testCurrentWord.eng).trim().toLowerCase();
+    const correctDisplay = testMode === 'hv' ? testCurrentWord.vie : testCurrentWord.eng;
+    const msg = document.getElementById('result-msg');
+
+    if (user !== '' && user === correct) {
+        msg.textContent = '🎉 Chính xác!';
+        msg.style.color = 'var(--green)';
+        testWords.shift();
+        setTimeout(() => {
+            if (testWords.length === 0) showTestComplete();
+            else loadTestQuestion();
+        }, 600);
+    } else {
+        msg.textContent = '❌ Sai! Đáp án: ' + correctDisplay;
+        msg.style.color = 'var(--red)';
+        const w = testWords.shift();
+        testWords.push(w);
+        document.getElementById('btn-next').style.display = 'inline-flex';
+    }
+}
+
+function nextTestQuestion() {
+    loadTestQuestion();
+}
+
+function showTestComplete() {
+    document.getElementById('test-area').style.display = 'none';
+    document.getElementById('test-complete').style.display = 'block';
+    document.getElementById('test-complete-text').textContent = `Trả lời đúng tất cả ${testTotal} từ! Tiếp tục ôn SRS để nhớ lâu hơn nhé 🚀`;
+}
+
+// ===================== KEYBOARD SHORTCUTS =====================
+document.getElementById('korea-input').addEventListener('keypress', e => { if (e.key === 'Enter') document.getElementById('vie-input').focus(); });
+document.getElementById('vie-input').addEventListener('keypress', e => { if (e.key === 'Enter') addWord(); });
+document.getElementById('new-lesson-name').addEventListener('keypress', e => { if (e.key === 'Enter') addLesson(); });
+document.addEventListener('keypress', e => {
+    if (document.getElementById('tab-srs').classList.contains('active')) {
+        if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            if (!srsAnswerRevealed) revealAnswer();
+        }
+        if (srsAnswerRevealed) {
+            if (e.key === '1') rateSRS(1);
+            if (e.key === '2') rateSRS(2);
+            if (e.key === '3') rateSRS(3);
+            if (e.key === '4') rateSRS(4);
+        }
+    }
+});
+document.getElementById('answer-input').addEventListener('keypress', e => {
+    if (e.key === 'Enter') {
+        if (document.getElementById('btn-next').style.display !== 'none') nextTestQuestion();
+        else checkAnswer();
+    }
+});
+</script>
+</body>
+</html>
